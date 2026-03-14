@@ -1,0 +1,55 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# Virtual environments
+.venv*/
+/venv/
+/env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+
+# Training artifacts
+runs/
+checkpoints/
+wandb/
+logs/
+output/
+outputs/
+*.pt
+*.bin
+*.safetensors
+*.gguf
+
+# ForgeML
+.forgeml/
+.temp/
+
+# Environment
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Release / publish
+pipeline_output/
+public-repo.json
+release-to-public.sh
+release-to-public.ps1
+.releaseignore

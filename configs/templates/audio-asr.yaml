@@ -1,0 +1,45 @@
+# ForgeML Template — Audio ASR (Automatic Speech Recognition)
+# Task: audio/asr — Fine-tune a Whisper model for speech recognition
+
+task:
+  type: "audio/asr"
+
+model:
+  name: "openai/whisper-small"
+
+lora:
+  enabled: false
+
+training:
+  epochs: 3
+  batch_size: 8
+  learning_rate: 1e-5
+  gradient_accumulation_steps: 2
+  warmup_steps: 500
+  weight_decay: 0.0
+  lr_scheduler: "linear"
+  seed: 42
+
+dataset:
+  name: "google/fleurs"
+  subset: "en_us"
+  trust_remote_code: true
+  format: "common_voice"
+  split: "train"
+  max_samples: 1000
+  # val_split: 0.1
+
+audio:
+  sample_rate: 16000
+  max_duration: 30.0
+  min_duration: 0.5
+  # language: "en"  # Filter by language for multilingual datasets
+
+output:
+  dir: "./output/whisper-asr"
+  save_steps: 500
+  save_total_limit: 2
+
+monitoring:
+  tensorboard: true
+  log_steps: 25

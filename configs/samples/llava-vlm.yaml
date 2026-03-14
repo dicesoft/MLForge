@@ -1,0 +1,52 @@
+# ForgeML Sample — LLaVA VLM Fine-tuning
+# Fine-tune a Vision-Language Model with image+text conversations
+
+task:
+  type: "multimodal/vlm"
+
+backend: llava
+
+model:
+  name: "llava-hf/llava-1.5-7b-hf"
+  quantization: "4bit"
+
+lora:
+  enabled: true
+  rank: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+
+training:
+  epochs: 1
+  batch_size: 1
+  learning_rate: 2e-5
+  max_seq_length: 2048
+  gradient_accumulation_steps: 8
+  warmup_steps: 100
+  weight_decay: 0.0
+  lr_scheduler: "cosine"
+  seed: 42
+
+dataset:
+  path: "./data/conversations.json"
+  format: "llava_json"
+  split: "train"
+  max_samples: 500
+
+multimodal:
+  image_size: 336
+  freeze_vision_tower: true
+
+output:
+  dir: "./outputs/llava-vlm"
+  save_steps: 100
+  save_total_limit: 2
+
+monitoring:
+  tensorboard: true
+  log_steps: 10

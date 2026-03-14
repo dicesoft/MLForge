@@ -1,0 +1,32 @@
+# ForgeML Sample — XGBoost classification on Iris dataset
+# Usage: forge train ml --config configs/samples/xgboost-classification.yaml
+
+task:
+  type: tabular/classification
+
+backend: xgboost
+
+model:
+  name: xgboost
+
+dataset:
+  path: ./data/iris.csv
+  format: csv
+  split: train
+  # max_samples: 1000
+  val_split: 0.2
+
+tabular:
+  target_column: species
+  algorithm: xgboost
+  cv_folds: 5
+  problem_type: classification
+  missing_strategy: mean
+
+training:
+  epochs: 100
+  batch_size: 32
+  learning_rate: 0.1
+
+output:
+  dir: ./output

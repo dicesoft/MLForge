@@ -1,0 +1,46 @@
+# ForgeML — DPO Training Configuration
+# Task: text/dpo — Direct Preference Optimization with chosen/rejected pairs
+
+task:
+  type: "text/dpo"
+
+model:
+  name: "unsloth/llama-3-8b-bnb-4bit"
+  quantization: "4bit"
+
+lora:
+  enabled: true
+  rank: 16
+  alpha: 32
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+  dropout: 0.0
+
+training:
+  epochs: 1
+  batch_size: 4
+  learning_rate: 5e-5
+  max_seq_length: 2048
+  gradient_accumulation_steps: 4
+  warmup_steps: 10
+  weight_decay: 0.01
+  lr_scheduler: "cosine"
+  seed: 42
+
+dataset:
+  name: "Anthropic/hh-rlhf"
+  format: "dpo"
+  split: "train"
+  # max_samples: 1000
+
+output:
+  dir: "./output/dpo-training"
+  save_steps: 100
+  save_total_limit: 3
+
+monitoring:
+  tensorboard: true
+  log_steps: 10

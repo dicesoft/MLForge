@@ -1,0 +1,75 @@
+# Full LLM Pipeline — multi-step workflow example
+#
+# Usage:
+#   forge run configs/pipelines/full-llm-pipeline.yaml --dry-run
+#   forge run configs/pipelines/full-llm-pipeline.yaml
+#   forge run configs/pipelines/full-llm-pipeline.yaml --resume
+#
+# This pipeline demonstrates a complete LLM workflow:
+#   1. Prepare dataset
+#   2. Train the model (SFT fine-tune)
+#   3. Evaluate the trained model
+#   4. Convert to GGUF format
+#   5. Quantize the GGUF model
+
+name: full-llm-pipeline
+
+variables:
+  config_path: configs/samples/tinyllama-alpaca.yaml
+  output_dir: ./output
+  quant_type: q4_k_m
+
+steps:
+  - name: prepare_data
+    command: forge
+    args:
+      - data
+      - prepare
+      - --config
+      - "${config_path}"
+
+  - name: train
+    command: forge
+    args:
+      - train
+      - llm
+      - --config
+      - "${config_path}"
+    depends_on:
+      - prepare_data
+    timeout: 7200
+
+  - name: evaluate
+    command: forge
+    args:
+      - eval
+      - llm
+      - --model
+      - "${output_dir}"
+    depends_on:
+      - train
+    when: "steps.train.exit_code == 0"
+
+  - name: convert_gguf
+    command: forge
+    args:
+      - convert
+      - gguf
+      - --model
+      - "${output_dir}"
+    depends_on:
+      - train
+    when: "steps.train.exit_code == 0"
+
+  - name: quantize
+    command: forge
+    args:
+      - convert
+      - quantize
+      - --input
+      - "${output_dir}/model.gguf"
+      - --quant
+      - "${quant_type}"
+    depends_on:
+      - convert_gguf
+    when: "steps.convert_gguf.exit_code == 0"

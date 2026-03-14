@@ -1,0 +1,15 @@
+task:
+  type: "text/dpo"
+
+model:
+  name: "unsloth/llama-3-8b-bnb-4bit"
+
+training:
+  epochs: 1
+  batch_size: 4
+  learning_rate: 5e-5
+
+dataset:
+  name: "Anthropic/hh-rlhf"
+  format: "dpo"
+  split: "train"

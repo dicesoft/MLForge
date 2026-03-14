@@ -1,0 +1,31 @@
+# ForgeML Configuration — tabular/timeseries
+# Time series forecasting with Prophet
+
+task:
+  type: tabular/timeseries
+
+backend: auto
+
+model:
+  name: prophet
+
+dataset:
+  path: ./data/timeseries.csv
+  format: csv
+  split: train
+  # max_samples: 10000
+
+tabular:
+  target_column: y
+  algorithm: prophet
+  cv_folds: 5
+  problem_type: timeseries
+  missing_strategy: drop
+
+training:
+  epochs: 100
+  batch_size: 32
+  learning_rate: 0.1
+
+output:
+  dir: ./output

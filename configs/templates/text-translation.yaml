@@ -1,0 +1,47 @@
+# ForgeML — Machine Translation Configuration
+# Task: text/translation — Neural machine translation with parallel corpus data
+
+task:
+  type: "text/translation"
+
+model:
+  name: "facebook/nllb-200-distilled-600M"
+
+lora:
+  enabled: true
+  rank: 16
+  alpha: 32
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+  dropout: 0.0
+
+training:
+  epochs: 3
+  batch_size: 8
+  learning_rate: 2e-5
+  max_seq_length: 512
+  max_target_length: 512
+  gradient_accumulation_steps: 4
+  warmup_steps: 100
+  weight_decay: 0.01
+  lr_scheduler: "cosine"
+  seed: 42
+
+dataset:
+  name: "wmt16"
+  subset: "de-en"
+  format: "parallel_corpus"
+  split: "train"
+  # max_samples: 5000
+
+output:
+  dir: "./output/translation"
+  save_steps: 500
+  save_total_limit: 3
+
+monitoring:
+  tensorboard: true
+  log_steps: 50

@@ -1,0 +1,30 @@
+# ForgeML Sample — Prophet time series forecasting
+# Usage: forge train ml --config configs/samples/prophet-timeseries.yaml
+
+task:
+  type: tabular/timeseries
+
+backend: prophet
+
+model:
+  name: prophet
+
+dataset:
+  path: ./data/timeseries.csv
+  format: csv
+  split: train
+
+tabular:
+  target_column: y
+  algorithm: prophet
+  cv_folds: 5
+  problem_type: timeseries
+  missing_strategy: drop
+
+training:
+  epochs: 100
+  batch_size: 32
+  learning_rate: 0.1
+
+output:
+  dir: ./output

@@ -1,0 +1,49 @@
+# ForgeML — Code Fine-tuning Configuration
+# Task: text/code — Code instruction tuning using Code Alpaca format
+
+task:
+  type: "text/code"
+
+model:
+  name: "Qwen/Qwen2.5-Coder-1.5B"
+  quantization: "4bit"
+
+lora:
+  enabled: true
+  rank: 16
+  alpha: 32
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+  dropout: 0.0
+
+training:
+  epochs: 3
+  batch_size: 2
+  learning_rate: 2e-4
+  max_seq_length: 4096
+  gradient_accumulation_steps: 8
+  warmup_steps: 10
+  weight_decay: 0.01
+  lr_scheduler: "cosine"
+  seed: 42
+
+dataset:
+  name: "sahil2801/CodeAlpaca-20k"
+  format: "code_alpaca"
+  split: "train"
+  # Optional: limit dataset size for faster experimentation
+  # max_samples: 1000
+  # Optional: use streaming to download only needed samples (memory efficient)
+  # streaming: true
+
+output:
+  dir: "./output/code-finetune"
+  save_steps: 100
+  save_total_limit: 3
+
+monitoring:
+  tensorboard: true
+  log_steps: 10

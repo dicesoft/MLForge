@@ -1,0 +1,15 @@
+task:
+  type: "text/chat"
+
+model:
+  name: "unsloth/llama-3-8b-bnb-4bit"
+
+training:
+  epochs: 3
+  batch_size: 4
+  learning_rate: 2e-4
+
+dataset:
+  name: "philschmid/dolly-15k-oai-style"
+  format: "chatml"
+  split: "train"

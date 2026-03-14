@@ -1,0 +1,47 @@
+# ForgeML Sample — Whisper Arabic ASR
+# Fine-tune Whisper for Arabic speech recognition on FLEURS
+
+task:
+  type: "audio/asr"
+
+backend: whisper
+
+model:
+  name: "openai/whisper-small"
+
+lora:
+  enabled: false
+
+training:
+  epochs: 3
+  batch_size: 8
+  learning_rate: 1e-5
+  gradient_accumulation_steps: 2
+  warmup_steps: 500
+  weight_decay: 0.0
+  lr_scheduler: "linear"
+  seed: 42
+
+dataset:
+  name: "google/fleurs"
+  trust_remote_code: true
+  format: "common_voice"
+  split: "train"
+  max_samples: 1000
+  columns:
+    subset: "ar_eg"
+
+audio:
+  sample_rate: 16000
+  max_duration: 30.0
+  min_duration: 1.0
+  language: "ar"
+
+output:
+  dir: "./outputs/whisper-arabic"
+  save_steps: 250
+  save_total_limit: 2
+
+monitoring:
+  tensorboard: true
+  log_steps: 25

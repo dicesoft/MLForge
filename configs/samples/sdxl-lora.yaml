@@ -1,0 +1,47 @@
+# ForgeML Sample — SDXL LoRA Fine-tuning with DreamBooth
+# Quick sample scenario for image generation LoRA training
+
+task:
+  type: "vision/generation"
+
+backend: auto
+
+model:
+  name: "stabilityai/stable-diffusion-xl-base-1.0"
+
+lora:
+  enabled: true
+  rank: 4
+  alpha: 4
+  target_modules:
+    - to_q
+    - to_v
+    - to_k
+    - to_out.0
+  dropout: 0.0
+
+training:
+  max_train_steps: 500
+  batch_size: 1
+  learning_rate: 1e-4
+  gradient_accumulation_steps: 4
+  warmup_steps: 50
+  weight_decay: 0.01
+  lr_scheduler: "constant_with_warmup"
+  seed: 42
+  fp16: true
+
+dataset:
+  name: "./data/dreambooth-images"
+  format: "image_folder"
+  split: "train"
+  # streaming: true  # Uncomment for memory-efficient streaming (useful for large datasets)
+
+output:
+  dir: "./outputs/sdxl-lora"
+  save_steps: 100
+  save_total_limit: 2
+
+monitoring:
+  tensorboard: true
+  log_steps: 10

@@ -1,0 +1,48 @@
+# ForgeML — Text Summarization Configuration
+# Task: text/summarization — Abstractive summarization with article/summary pairs
+
+task:
+  type: "text/summarization"
+
+model:
+  name: "facebook/bart-base"
+  quantization: "4bit"
+
+lora:
+  enabled: true
+  rank: 16
+  alpha: 32
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+  dropout: 0.0
+
+training:
+  epochs: 3
+  batch_size: 4
+  learning_rate: 2e-5
+  max_seq_length: 1024
+  max_target_length: 256
+  gradient_accumulation_steps: 4
+  warmup_steps: 100
+  weight_decay: 0.01
+  lr_scheduler: "cosine"
+  seed: 42
+
+dataset:
+  name: "cnn_dailymail"
+  subset: "3.0.0"
+  format: "article_summary"
+  split: "train"
+  # max_samples: 5000
+
+output:
+  dir: "./output/summarization"
+  save_steps: 500
+  save_total_limit: 3
+
+monitoring:
+  tensorboard: true
+  log_steps: 50

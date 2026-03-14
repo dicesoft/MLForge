@@ -1,0 +1,6 @@
+/* Accessibility: pause GIF animations for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  img[src$=".gif"] {
+    animation-play-state: paused !important;
+  }
+}

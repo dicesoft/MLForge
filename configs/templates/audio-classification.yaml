@@ -1,0 +1,44 @@
+# ForgeML Template — Audio Classification
+# Task: audio/classification — Classify audio clips into categories
+
+task:
+  type: "audio/classification"
+
+model:
+  name: "facebook/wav2vec2-base"
+
+lora:
+  enabled: false
+
+training:
+  epochs: 10
+  batch_size: 16
+  learning_rate: 3e-5
+  gradient_accumulation_steps: 1
+  warmup_steps: 100
+  weight_decay: 0.01
+  lr_scheduler: "cosine"
+  seed: 42
+
+dataset:
+  name: "google/speech_commands"
+  subset: "v0.02"
+  format: "audio_folder"
+  split: "train"
+  max_samples: 1000
+  streaming: false
+  # val_split: 0.2
+
+audio:
+  sample_rate: 16000
+  max_duration: 10.0
+  min_duration: 0.5
+
+output:
+  dir: "./output/audio-classification"
+  save_steps: 500
+  save_total_limit: 2
+
+monitoring:
+  tensorboard: true
+  log_steps: 25

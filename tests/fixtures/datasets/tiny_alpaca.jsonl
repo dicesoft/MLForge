@@ -1,0 +1,10 @@
+{"instruction": "Explain what a variable is in programming.", "input": "", "output": "A variable is a named storage location in memory that holds a value which can be changed during program execution."}
+{"instruction": "Convert the temperature from Celsius to Fahrenheit.", "input": "25", "output": "25 degrees Celsius is equal to 77 degrees Fahrenheit. The formula is F = C * 9/5 + 32."}
+{"instruction": "Write a Python function to calculate factorial.", "input": "", "output": "def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)"}
+{"instruction": "Summarize the concept of object-oriented programming.", "input": "", "output": "Object-oriented programming (OOP) organizes code into objects that contain data and methods, supporting encapsulation, inheritance, and polymorphism."}
+{"instruction": "Translate the following to French.", "input": "Good morning, how are you?", "output": "Bonjour, comment allez-vous?"}
+{"instruction": "List three sorting algorithms.", "input": "", "output": "Three common sorting algorithms are: 1) Quick Sort, 2) Merge Sort, and 3) Bubble Sort."}
+{"instruction": "Explain the difference between a list and a tuple in Python.", "input": "", "output": "Lists are mutable (can be changed after creation) while tuples are immutable (cannot be changed). Lists use square brackets, tuples use parentheses."}
+{"instruction": "Fix the bug in this code.", "input": "for i in range(10)\n    print(i)", "output": "The code is missing a colon after range(10). The corrected code is:\nfor i in range(10):\n    print(i)"}
+{"instruction": "What is a REST API?", "input": "", "output": "A REST API is an architectural style for web services that uses HTTP methods (GET, POST, PUT, DELETE) to perform CRUD operations on resources identified by URLs."}
+{"instruction": "Calculate the area of a circle.", "input": "radius = 5", "output": "The area of a circle with radius 5 is approximately 78.54 square units. The formula is A = pi * r^2 = 3.14159 * 25 = 78.54."}

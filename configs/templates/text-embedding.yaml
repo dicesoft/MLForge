@@ -1,0 +1,38 @@
+# ForgeML — Sentence Embedding Training Configuration
+# Task: text/embedding — Embedding model training with triplet or scored pair data
+
+task:
+  type: "text/embedding"
+
+model:
+  name: "BAAI/bge-base-en-v1.5"
+
+lora:
+  enabled: false
+
+training:
+  epochs: 3
+  batch_size: 32
+  learning_rate: 2e-5
+  max_seq_length: 512
+  gradient_accumulation_steps: 1
+  warmup_steps: 100
+  weight_decay: 0.01
+  lr_scheduler: "cosine"
+  seed: 42
+
+dataset:
+  name: "sentence-transformers/all-nli"
+  subset: "triplet"
+  format: "triplet"
+  split: "train"
+  max_samples: 5000
+
+output:
+  dir: "./output/embedding-training"
+  save_steps: 500
+  save_total_limit: 3
+
+monitoring:
+  tensorboard: true
+  log_steps: 50

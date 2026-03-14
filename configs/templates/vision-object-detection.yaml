@@ -1,0 +1,38 @@
+# ForgeML Template — Vision Object Detection
+# Task: vision/object_detection — YOLO object detection with Ultralytics backend
+
+task:
+  type: "vision/object_detection"
+
+model:
+  name: "yolov8n.pt"
+
+lora:
+  enabled: false
+
+training:
+  epochs: 100
+  batch_size: 16
+  learning_rate: 0.01
+  image_size: 640
+  gradient_accumulation_steps: 1
+  warmup_steps: 0
+  weight_decay: 0.0005
+  lr_scheduler: "cosine"
+  seed: 42
+
+dataset:
+  name: "coco128"
+  format: "yolo"
+  split: "train"
+  # Optional: limit dataset size for faster experimentation
+  # max_samples: 1000
+
+output:
+  dir: "./output/detection"
+  save_steps: 500
+  save_total_limit: 3
+
+monitoring:
+  tensorboard: true
+  log_steps: 50

@@ -1,0 +1,34 @@
+# ForgeML Configuration — tabular/classification
+# Train a classical ML classifier on tabular data
+
+task:
+  type: tabular/classification
+
+backend: auto
+
+model:
+  name: random_forest
+
+dataset:
+  path: ./data/train.csv
+  format: csv
+  split: train
+  # max_samples: 10000
+  # val_split: 0.2
+
+tabular:
+  target_column: Species
+  # feature_columns: null  # Use all columns except target
+  # categorical_columns: null  # Auto-detect
+  algorithm: random_forest  # random_forest, gradient_boosting, svm, logistic_regression, knn
+  cv_folds: 5
+  problem_type: classification
+  missing_strategy: mean  # mean, median, mode, drop
+
+training:
+  epochs: 100
+  batch_size: 32
+  learning_rate: 0.1
+
+output:
+  dir: ./output

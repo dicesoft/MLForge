@@ -1,0 +1,10 @@
+task:
+  type: "invalid/nonexistent"
+
+model:
+  name: "some-model"
+
+training:
+  epochs: 3
+  batch_size: 4
+  learning_rate: 2e-4

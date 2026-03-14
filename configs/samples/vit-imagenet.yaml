@@ -1,0 +1,45 @@
+# ForgeML Sample — ViT Classification on Mini-ImageNet
+# Quick sample scenario for image classification with Vision Transformer
+
+task:
+  type: "vision/classification"
+
+backend: auto
+
+model:
+  name: "google/vit-base-patch16-224"
+  num_labels: 100
+
+lora:
+  enabled: false
+
+training:
+  epochs: 5
+  batch_size: 16
+  learning_rate: 5e-5
+  image_size: 224
+  gradient_accumulation_steps: 1
+  warmup_steps: 50
+  weight_decay: 0.01
+  lr_scheduler: "cosine"
+  seed: 42
+
+dataset:
+  name: "timm/mini-imagenet"
+  format: "image_folder"
+  split: "train"
+  max_samples: 1000  # Use subset for quick testing
+  min_per_class: 10  # Ensure balanced sampling across classes
+  streaming: true  # Stream to avoid downloading the full dataset
+  # num_classes: 10  # Limit number of classes (default: all)
+  # val_split: 0.2   # Validation split fraction (0.0-1.0) or HF split name
+  # test_split: 0.1   # Test split fraction (0.0-1.0) or HF split name
+
+output:
+  dir: "./outputs/vit-imagenet"
+  save_steps: 500
+  save_total_limit: 2
+
+monitoring:
+  tensorboard: true
+  log_steps: 50

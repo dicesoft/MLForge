@@ -1,0 +1,10 @@
+{"messages": [{"role": "system", "content": "You are a helpful assistant."}, {"role": "user", "content": "What is Python?"}, {"role": "assistant", "content": "Python is a high-level programming language."}]}
+{"messages": [{"role": "user", "content": "Hello"}, {"role": "assistant", "content": "Hi there! How can I help you?"}]}
+{"messages": [{"role": "system", "content": "You are a math tutor."}, {"role": "user", "content": "What is 2+2?"}, {"role": "assistant", "content": "2+2 equals 4."}]}
+{"messages": [{"role": "user", "content": "Tell me a joke"}, {"role": "assistant", "content": "Why did the programmer quit? Because they didn't get arrays."}]}
+{"messages": [{"role": "user", "content": "What is machine learning?"}, {"role": "assistant", "content": "Machine learning is a subset of AI that enables systems to learn from data."}]}
+{"messages": [{"role": "system", "content": "You are a coding assistant."}, {"role": "user", "content": "Write a hello world in Python"}, {"role": "assistant", "content": "print('Hello, World!')"}]}
+{"messages": [{"role": "user", "content": "What is the capital of France?"}, {"role": "assistant", "content": "The capital of France is Paris."}]}
+{"messages": [{"role": "user", "content": "How do I sort a list in Python?"}, {"role": "assistant", "content": "Use sorted(my_list) or my_list.sort() for in-place sorting."}]}
+{"messages": [{"role": "system", "content": "Be concise."}, {"role": "user", "content": "Explain recursion"}, {"role": "assistant", "content": "A function that calls itself to solve smaller subproblems."}]}
+{"messages": [{"role": "user", "content": "What is Docker?"}, {"role": "assistant", "content": "Docker is a platform for building and running containerized applications."}]}

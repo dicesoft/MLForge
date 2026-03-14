@@ -1,0 +1,49 @@
+# ForgeML Sample — TinyLlama Instruction Tuning on Alpaca
+# Quick sample scenario for testing/validation
+
+task:
+  type: "text/instruction"
+
+backend: auto
+
+model:
+  name: "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
+  quantization: "4bit"
+
+lora:
+  enabled: true
+  rank: 16
+  alpha: 32
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+  dropout: 0.0
+
+training:
+  epochs: 1
+  batch_size: 4
+  learning_rate: 2e-4
+  max_seq_length: 512
+  gradient_accumulation_steps: 4
+  warmup_steps: 10
+  weight_decay: 0.01
+  lr_scheduler: "cosine"
+  seed: 42
+
+dataset:
+  name: "tatsu-lab/alpaca"
+  format: "alpaca"
+  split: "train"
+  max_samples: 1000  # Quick test with only 1000 samples
+  # streaming: true  # Uncomment for memory-efficient streaming (useful for large datasets)
+
+output:
+  dir: "./outputs/tinyllama-alpaca"
+  save_steps: 100
+  save_total_limit: 2
+
+monitoring:
+  tensorboard: true
+  log_steps: 10

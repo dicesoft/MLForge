@@ -1,0 +1,45 @@
+# ForgeML Template — Vision Generation
+# Task: vision/generation — Image generation fine-tuning with LoRA and DreamBooth
+
+task:
+  type: "vision/generation"
+
+model:
+  name: "stabilityai/stable-diffusion-xl-base-1.0"
+
+lora:
+  enabled: true
+  rank: 4
+  alpha: 4
+  target_modules:
+    - to_q
+    - to_v
+    - to_k
+    - to_out.0
+  dropout: 0.0
+
+training:
+  max_train_steps: 1000
+  batch_size: 1
+  learning_rate: 1e-4
+  gradient_accumulation_steps: 4
+  warmup_steps: 100
+  weight_decay: 0.01
+  lr_scheduler: "constant_with_warmup"
+  seed: 42
+  fp16: true
+
+dataset:
+  name: "lambdalabs/naruto-blip-captions"
+  format: "image_folder"
+  split: "train"
+  max_samples: 100
+
+output:
+  dir: "./output/generation"
+  save_steps: 250
+  save_total_limit: 3
+
+monitoring:
+  tensorboard: true
+  log_steps: 10
